@@ -4,12 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07164d">
+<meta name="theme-color" content="#050a19">
 <meta name="description" content="B-TITAN - The Ultimate Bitcoin Rush">
 <title>B-TITAN | The Ultimate Bitcoin Rush</title>
 
 <style>
-:root{--navy:#06152f;--gold:#ffd52e}
+:root{
+--navy:#050a19;
+--gold:#ffd52e;
+--gold2:#ff9f00;
+--blue:#082a70;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:150px}
 body{font-family:Arial,Helvetica,sans-serif;background:var(--navy);color:#fff;overflow-x:hidden}
@@ -17,8 +22,9 @@ a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
 
+/* HEADER */
 .header{
-background:linear-gradient(110deg,#07194e,#082b87 70%,#310b78);
+background:linear-gradient(110deg,#030817,#071a49 70%,#180a36);
 border-bottom:1px solid #ffffff22;
 position:sticky;top:0;z-index:20
 }
@@ -27,35 +33,21 @@ min-height:90px;padding:10px 12px;
 display:flex;align-items:center;justify-content:space-between;gap:8px
 }
 .brand{display:flex;align-items:center;flex:1;min-width:0}
-
 .logo{
-display:block;
-width:100%;
-max-width:340px;
-max-height:85px;
-height:auto;
-object-fit:contain;
-object-position:left center;
-background:transparent;
-border:0;
-border-radius:0;
-box-shadow:none;
-mix-blend-mode:screen;
-flex-shrink:1
+display:block;width:100%;max-width:340px;max-height:85px;height:auto;
+object-fit:contain;object-position:left center;background:transparent;
+border:0;border-radius:0;box-shadow:none;mix-blend-mode:screen;flex-shrink:1
 }
-
 .header-actions{display:flex;align-items:center;flex-shrink:0}
 .menu-btn{
 width:49px;height:49px;border:1px solid #ffffff30;
 border-radius:13px;background:#ffffff0c;color:white;font-size:27px
 }
-
 .search-wrap{padding:0 16px 12px}
 .search{
 width:100%;height:56px;border-radius:40px;border:0;outline:none;
 padding:0 20px;background:white;color:#222;font-size:15px
 }
-
 .nav{
 display:flex;align-items:center;gap:7px;padding:5px 12px 13px;
 overflow-x:auto;scrollbar-width:none
@@ -66,126 +58,225 @@ flex-shrink:0;padding:12px 14px;border-radius:13px;
 font-size:13px;font-weight:700;white-space:nowrap
 }
 .nav a.active{background:var(--gold);color:#111}
-
 .mobile-menu{
-display:none;padding:10px 16px 14px;
-background:#071744;border-top:1px solid #ffffff14
+display:none;padding:10px 16px 14px;background:#071744;border-top:1px solid #ffffff14
 }
 .mobile-menu.open{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mobile-menu a{
-padding:11px;border-radius:9px;background:#ffffff12;font-size:13px
-}
+.mobile-menu a{padding:11px;border-radius:9px;background:#ffffff12;font-size:13px}
 
+/* NEW PREMIUM HOME */
 .hero{
 position:relative;overflow:hidden;padding:36px 25px 35px;
 background:
-radial-gradient(ellipse at 82% 20%,#9c00ffb5,transparent 48%),
-radial-gradient(ellipse at 20% 70%,#006cff66,transparent 50%),
-linear-gradient(115deg,#062e83,#101f9a 53%,#4d08b0)
+radial-gradient(circle at 75% 30%,#1648a6 0,transparent 32%),
+radial-gradient(circle at 80% 65%,#8b4a00 0,transparent 35%),
+radial-gradient(circle at 10% 90%,#1b2769 0,transparent 45%),
+linear-gradient(135deg,#02040b,#030b21 48%,#090619);
+border-bottom:1px solid #ffd52e55
 }
 .hero:before{
-content:"";position:absolute;width:380px;height:380px;
-border:1px solid #ffffff18;border-radius:50%;
-right:-100px;top:-80px;pointer-events:none
+content:"";position:absolute;inset:0;pointer-events:none;
+background-image:
+linear-gradient(115deg,transparent 45%,#ffd52e0c 46%,transparent 47%),
+radial-gradient(circle,#ffffff55 1px,transparent 1.5px);
+background-size:100% 100%,45px 45px;
+opacity:.5
 }
+.hero:after{
+content:"";position:absolute;right:-150px;top:30px;width:500px;height:500px;
+border:1px solid #ffd52e16;border-radius:50%;
+box-shadow:0 0 80px #0759c222;pointer-events:none
+}
+.hero-inner{position:relative;z-index:2;max-width:1250px;margin:auto}
 .welcome{
-display:inline-block;border:1px solid #ffd52e70;background:#ffffff0b;
-border-radius:30px;padding:11px 16px;color:#ffe16c;
-font-weight:700;font-size:14px
+display:inline-flex;align-items:center;gap:10px;
+border:1px solid #ffd52e99;background:#0b1128;
+border-radius:40px;padding:11px 18px;color:var(--gold);
+font-weight:900;font-size:14px;
+box-shadow:0 0 22px #ffd52e18
 }
 .hero h1{
-font-size:clamp(37px,7.4vw,68px);line-height:1.13;
-letter-spacing:-1.5px;margin:27px 0 13px;font-weight:900
+font-size:clamp(37px,7.4vw,68px);line-height:1.08;
+letter-spacing:-1.5px;margin:25px 0 13px;font-weight:900;
+text-shadow:0 4px 20px #000
 }
-.hero h1 span{color:var(--gold)}
-.hero h2{font-size:clamp(21px,4vw,30px);margin-bottom:20px}
-.hero-desc{font-size:16px;line-height:1.8;color:#e5eaff;margin-bottom:25px}
-.features{display:flex;flex-wrap:wrap;gap:12px 18px;margin:22px 0 28px}
-.features span{font-size:13px;display:flex;align-items:center;gap:7px}
+.hero h1 span{
+display:block;color:var(--gold);
+text-shadow:0 0 25px #ffb80055
+}
+.hero h2{
+font-size:clamp(21px,4vw,30px);margin-bottom:20px;
+color:#fff5bf
+}
+.hero-desc{
+font-size:16px;line-height:1.8;color:#e5eaff;margin-bottom:25px;
+max-width:700px
+}
+.features{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px 18px;margin:22px 0 28px;max-width:680px
+}
+.features span{
+font-size:14px;display:flex;align-items:center;gap:9px;
+font-weight:700
+}
 .check{
-width:25px;height:25px;border-radius:50%;background:var(--gold);
-color:#14204c;display:inline-grid;place-items:center;font-weight:900
+width:27px;height:27px;flex-shrink:0;border-radius:50%;
+background:linear-gradient(145deg,#ffe878,#ffae00);
+color:#111;display:inline-grid;place-items:center;font-weight:900;
+box-shadow:0 0 12px #ffd52e40
 }
 .hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
 min-height:55px;padding:0 22px;border-radius:17px;
 display:inline-flex;align-items:center;justify-content:center;
-font-weight:800;font-size:14px;border:1px solid #ffffff45
+font-weight:800;font-size:14px;border:1px solid #ffffff45;
+transition:.2s
 }
-.btn-gold{background:var(--gold);color:#101530;border:0}
-.btn-outline{background:#ffffff0a;color:white}
-.hero-foot{margin-top:24px;color:#d9e4ff;font-size:14px}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{
+background:linear-gradient(135deg,#ffe873,#ffb800);
+color:#101530;border:0;box-shadow:0 5px 20px #ffb80030
+}
+.btn-outline{
+background:#ffffff08;color:white;border:1px solid #ffd52e99
+}
+.hero-foot{
+margin-top:24px;color:var(--gold);font-size:14px;font-weight:800;
+letter-spacing:1px
+}
 
-.illustration{
-min-height:185px;max-width:660px;margin:18px auto 0;
-position:relative;display:flex;align-items:flex-end;justify-content:center
+/* BITCOIN GRAPHIC */
+.crypto-scene{
+position:relative;max-width:700px;height:330px;margin:30px auto 10px;
+overflow:hidden;border-radius:24px;
+background:
+radial-gradient(ellipse at 50% 40%,#174ca5 0,transparent 55%),
+linear-gradient(180deg,#040a1c,#050817 75%,#151020);
+border:1px solid #ffd52e30;
+box-shadow:0 0 45px #0b3b8b30,inset 0 0 35px #000
 }
-.person{
-width:175px;height:150px;position:relative;z-index:1;
-display:flex;justify-content:center
+.crypto-scene:before{
+content:"";position:absolute;inset:0;
+background-image:radial-gradient(#ffffff85 1px,transparent 1.5px);
+background-size:26px 26px;opacity:.35
 }
-.hair{
-position:absolute;top:6px;width:138px;height:138px;
-background:#30282b;border-radius:70px 70px 42px 42px
+.scene-globe{
+position:absolute;width:250px;height:250px;left:50%;top:10px;
+transform:translateX(-50%);
+border-radius:50%;
+border:1px solid #58b5ff88;
+background:
+radial-gradient(circle at 30% 30%,#8bd7ff,#0a3c8b 30%,#04122f 75%);
+box-shadow:0 0 50px #147bff66,inset 0 0 40px #55bfff33;
+overflow:hidden
 }
-.face{
-position:absolute;top:35px;width:100px;height:100px;
-background:#ffdfbf;border-radius:48% 48% 45% 45%;z-index:2
+.scene-globe:before{
+content:"";position:absolute;inset:15px;border-radius:50%;
+border:1px solid #b4e9ff44;
+transform:rotate(25deg) scaleX(.65)
 }
-.eye{position:absolute;top:43px;width:13px;height:17px;border-radius:50%;background:#34313a}
-.eye.left{left:23px}.eye.right{right:23px}
-.smile{
-position:absolute;bottom:16px;left:37px;width:27px;height:12px;
-border-bottom:3px solid #ad6a57;border-radius:50%
+.scene-globe:after{
+content:"";position:absolute;inset:35px 0;
+border-top:1px solid #b4e9ff55;border-bottom:1px solid #b4e9ff55;
+transform:rotate(-25deg)
 }
-.laptop{
-position:absolute;z-index:3;bottom:0;width:180px;height:67px;
-border-radius:12px 12px 3px 3px;background:#b9becb;
-border:5px solid #e5e7ef;text-align:center;color:#7e8492;
-font-size:26px;padding-top:10px
+.coin{
+position:absolute;z-index:4;left:50%;top:52px;
+transform:translateX(-50%);width:175px;height:175px;
+border-radius:50%;display:grid;place-items:center;
+font-size:110px;font-weight:900;color:#fff2a0;
+background:
+radial-gradient(circle at 30% 25%,#fff6a0,#ffba22 28%,#a85a00 72%,#ffdf62);
+border:8px double #ffe680;
+box-shadow:0 0 25px #ffb70088,0 0 80px #ffb70044,inset 0 0 25px #fff5a055;
+text-shadow:0 4px 10px #7a3c00
 }
-.orbit{
-position:absolute;width:90%;height:105px;bottom:12px;
-border:2px solid #f8d9698c;border-radius:50%;transform:rotate(-15deg)
+.coin:after{
+content:"";position:absolute;inset:12px;border-radius:50%;
+border:2px solid #fff3a088
 }
-.float-icon{
-position:absolute;z-index:4;width:48px;height:48px;
-border:1px solid #ffffff77;border-radius:50%;
-display:grid;place-items:center;font-size:23px;background:#ffffff10;
-box-shadow:0 0 18px #c077ff77
+.scene-orbit{
+position:absolute;z-index:5;width:280px;height:110px;
+border:3px solid #ffe05a88;border-radius:50%;
+left:50%;top:98px;transform:translateX(-50%) rotate(-25deg);
+box-shadow:0 0 15px #ffb80033
 }
-.float-icon.one{left:6%;bottom:47px}
-.float-icon.two{left:29%;bottom:55px}
-.float-icon.three{right:26%;bottom:48px}
-.float-icon.four{right:5%;bottom:52px}
-.create-badge{
-position:absolute;right:2%;top:4px;z-index:5;width:102px;height:102px;
-border:4px solid var(--gold);border-radius:50%;background:#071b56;
+.scene-arrow{
+position:absolute;z-index:6;right:9%;top:55px;
+font-size:65px;color:#ffe16a;
+transform:rotate(-25deg);text-shadow:0 0 25px #ffb800
+}
+.scene-bars{
+position:absolute;bottom:0;left:0;right:0;height:90px;
+display:flex;align-items:flex-end;justify-content:center;gap:8px
+}
+.scene-bars i{
+display:block;width:7%;border-radius:5px 5px 0 0;
+background:linear-gradient(180deg,#ffdb54,#a85b00);
+box-shadow:0 0 15px #ffb80033
+}
+.scene-bars i:nth-child(1){height:25%}
+.scene-bars i:nth-child(2){height:40%}
+.scene-bars i:nth-child(3){height:30%}
+.scene-bars i:nth-child(4){height:50%}
+.scene-bars i:nth-child(5){height:42%}
+.scene-bars i:nth-child(6){height:65%}
+.scene-bars i:nth-child(7){height:55%}
+.scene-bars i:nth-child(8){height:78%}
+.scene-bars i:nth-child(9){height:68%}
+.scene-bars i:nth-child(10){height:90%}
+.scene-bars i:nth-child(11){height:75%}
+.scene-bars i:nth-child(12){height:100%}
+.scene-bars i:nth-child(13){height:85%}
+.scene-bars i:nth-child(14){height:95%}
+.scene-bars i:nth-child(15){height:70%}
+.scene-bars i:nth-child(16){height:60%}
+.scene-bars i:nth-child(17){height:45%}
+.scene-bars i:nth-child(18){height:35%}
+.scene-label{
+position:absolute;bottom:13px;z-index:7;left:0;right:0;
+text-align:center;font-weight:900;letter-spacing:3px;
+font-size:12px;color:#ffe97c;text-shadow:0 2px 5px #000
+}
+.scene-badge{
+position:absolute;z-index:7;right:15px;bottom:20px;
+border:2px solid var(--gold);border-radius:50%;
+width:88px;height:88px;background:#080f29;
 display:flex;flex-direction:column;align-items:center;justify-content:center;
-text-align:center;font-size:12px;line-height:1.35
+text-align:center;font-size:10px;color:var(--gold);line-height:1.4;
+box-shadow:0 0 18px #ffb80044
 }
+.scene-badge strong{font-size:14px}
 
+/* DASHBOARD */
 .dashboard{
-background:#f7f8ff;color:#111d3b;padding:13px 12px 35px;
-border-radius:27px 27px 0 0;position:relative;z-index:2;margin-top:-1px
+background:#f5f7ff;color:#111d3b;padding:17px 13px 35px;
+border-radius:25px 25px 0 0;position:relative;z-index:2;margin-top:-1px
 }
-.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dashboard-grid{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+max-width:1250px;margin:auto
+}
 .dash-card{
-min-height:135px;padding:17px 6px 12px;display:flex;
+min-height:145px;padding:17px 7px 12px;display:flex;
 flex-direction:column;align-items:center;justify-content:center;text-align:center;
 background:linear-gradient(145deg,#fff,#eaf0ff);
-border:1px solid #e0e5f0;border-radius:20px;color:#111d3b
+border:1px solid #d4ddff;border-radius:20px;color:#111d3b;
+box-shadow:0 5px 15px #001c4b0c;
+transition:transform .2s
 }
-.dash-icon{font-size:31px;margin-bottom:7px}
+.dash-card:hover{transform:translateY(-3px)}
+.dash-icon{font-size:34px;margin-bottom:9px}
 .dash-card strong{font-size:13px}
 .dash-card small{font-size:11px;color:#637391;margin-top:6px}
 
+/* OTHER SECTIONS */
 .section{padding:35px 16px}
 .section-head{text-align:center;margin-bottom:22px}
 .section-head small{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:900}
 .section-head h2{font-size:27px;margin:7px 0}
 .section-head p{font-size:13px;color:#c5d0e8}
-
 .link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .link-card{
 border:1px solid #ffffff20;border-radius:16px;padding:17px;
@@ -199,13 +290,11 @@ display:flex;flex-direction:column;align-items:flex-start;min-height:160px
 padding:10px 13px;border-radius:10px;background:var(--gold);
 color:#121a32;font-weight:900;font-size:10px;display:inline-block
 }
-
 .zoom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .zoom-card{padding:19px;border:1px solid #ffd52e55;border-radius:16px;background:#10264b}
 .zoom-card h3{font-size:17px}
 .zoom-time{color:var(--gold);font-weight:800;margin:7px 0}
 .zoom-card p{font-size:12px;color:#c1cde1;margin-bottom:14px}
-
 .social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .social-card{
 min-height:92px;border:1px solid #ffffff20;border-radius:15px;
@@ -213,13 +302,11 @@ background:#11274b;display:flex;align-items:center;justify-content:center;
 flex-direction:column;gap:7px;font-size:12px;font-weight:800
 }
 .social-icon{font-size:27px;color:var(--gold)}
-
 .footer{
 padding:22px 15px;text-align:center;background:#040d20;
 color:#bdc8df;font-size:11px
 }
 .footer strong{color:white;font-size:14px}
-
 .bottom-nav{
 display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;
 background:#171e50;border-top:1px solid #ffffff1a;
@@ -233,6 +320,7 @@ gap:3px;padding:8px 2px;border-radius:13px;font-size:10px;color:#dce5ff
 .bottom-nav a span{font-size:23px}
 .bottom-nav a.active{background:#ffffff18;color:#ffe18a}
 
+/* MOBILE */
 @media(max-width:650px){
 .header-top{min-height:90px;padding:10px 12px;gap:8px}
 .logo{max-width:250px;max-height:72px}
@@ -240,36 +328,46 @@ gap:3px;padding:8px 2px;border-radius:13px;font-size:10px;color:#dce5ff
 .nav{gap:5px;padding:4px 12px 12px}
 .nav a{padding:12px;font-size:12px}
 .search{height:58px;font-size:15px}
-.hero{padding:35px 24px 28px}
-.hero h1{font-size:clamp(36px,8.5vw,54px);margin-top:27px}
+.hero{padding:32px 20px 27px}
+.hero h1{font-size:clamp(36px,8.5vw,54px);margin-top:24px}
 .hero-desc{font-size:15px}
-.features{gap:11px 15px}
+.features{gap:11px 12px}
 .features span{font-size:12px}
-.btn{min-height:54px;padding:0 18px}
+.btn{min-height:54px;padding:0 17px}
+.crypto-scene{height:290px;margin-top:25px}
+.scene-globe{width:220px;height:220px}
+.coin{width:155px;height:155px;font-size:95px;top:45px}
+.scene-orbit{width:250px;height:95px;top:90px}
+.scene-arrow{right:4%;top:35px;font-size:55px}
+.scene-badge{width:75px;height:75px;font-size:9px}
+.scene-badge strong{font-size:12px}
 .dashboard{padding:12px 12px 30px}
-.dash-card{min-height:135px;padding:14px 3px}
+.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dash-card{min-height:125px;padding:14px 5px}
 .bottom-nav{display:grid}
 body{padding-bottom:75px}
 }
-
 @media(max-width:390px){
 .header-top{min-height:76px;padding:8px;gap:5px}
 .logo{max-width:190px;max-height:58px}
 .menu-btn{width:39px;height:41px;font-size:21px}
-.hero{padding:29px 17px 25px}
+.hero{padding:28px 16px 24px}
 .hero h1{font-size:35px}
 .hero h2{font-size:21px}
 .hero-desc{font-size:13px}
 .features{gap:9px}
 .features span{font-size:11px}
 .btn{font-size:11px;padding:0 13px}
-.illustration{min-height:155px}
-.create-badge{width:80px;height:80px;font-size:10px}
-.person{transform:scale(.85);transform-origin:bottom}
-.float-icon{width:36px;height:36px;font-size:18px}
+.crypto-scene{height:250px}
+.scene-globe{width:190px;height:190px}
+.coin{width:135px;height:135px;font-size:82px;top:38px}
+.scene-orbit{width:215px;height:80px;top:85px}
+.scene-arrow{font-size:45px;top:25px}
+.scene-badge{width:68px;height:68px;font-size:8px}
+.scene-badge strong{font-size:11px}
 .dash-card{min-height:112px}
 .dash-icon{font-size:25px}
-.dash-card strong{font-size:10px}
+.dash-card strong{font-size:11px}
 .dash-card small{font-size:9px}
 }
 </style>
@@ -309,18 +407,28 @@ body{padding-bottom:75px}
 </header>
 
 <main>
+
+<!-- REDESIGNED HOME -->
 <section class="hero" id="home">
-  <div class="welcome">👑 Welcome to B-TITAN</div>
+<div class="hero-inner">
+
+  <div class="welcome">👑 WELCOME TO B-TITAN</div>
+
   <h1>THE ULTIMATE <span>BITCOIN RUSH</span></h1>
+
   <h2>One Hub. Every Platform.</h2>
-  <p class="hero-desc">एक जगह पोस्ट तैयार करें, अपने सोशल मीडिया लिंक व्यवस्थित करें और आसानी से शेयर करें।</p>
+
+  <p class="hero-desc">
+    एक जगह पोस्ट तैयार करें, अपने सोशल मीडिया लिंक व्यवस्थित करें
+    और आसानी से शेयर करें।
+  </p>
 
   <div class="features">
     <span><b class="check">✓</b>Create Posts</span>
-    <span><b class="check">✓</b>Photo &amp; Video</span>
-    <span><b class="check">✓</b>Multi-Platform Sharing</span>
     <span><b class="check">✓</b>Save Profile Links</span>
+    <span><b class="check">✓</b>Photo &amp; Video</span>
     <span><b class="check">✓</b>One-Tap Share</span>
+    <span><b class="check">✓</b>Multi-Platform Sharing</span>
     <span><b class="check">✓</b>Secure Setup</span>
   </div>
 
@@ -329,70 +437,135 @@ body{padding-bottom:75px}
     <a class="btn btn-outline" href="#social">▦ Explore Social Hub →</a>
   </div>
 
-  <div class="hero-foot">✨ Explore · Connect · Learn</div>
+  <div class="hero-foot">✦ EXPLORE · CONNECT · LEARN ✦</div>
 
-  <div class="illustration" aria-label="Digital creator illustration">
-    <div class="orbit"></div>
-    <div class="float-icon one">₿</div>
-    <div class="float-icon two">◎</div>
-    <div class="float-icon three">▶</div>
-    <div class="float-icon four">✈</div>
-    <div class="person">
-      <div class="hair"></div>
-      <div class="face">
-        <span class="eye left"></span>
-        <span class="eye right"></span>
-        <span class="smile"></span>
-      </div>
-      <div class="laptop">₿</div>
+  <!-- Bitcoin visual -->
+  <div class="crypto-scene" aria-label="Bitcoin and digital growth visual">
+    <div class="scene-globe"></div>
+    <div class="coin">₿</div>
+    <div class="scene-orbit"></div>
+    <div class="scene-arrow">↗</div>
+
+    <div class="scene-bars">
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i>
     </div>
-    <div class="create-badge">♛<br><strong>B-TITAN</strong><br>Explore<br>Connect<br>Learn</div>
+
+    <div class="scene-label">THE DIGITAL REVOLUTION</div>
+
+    <div class="scene-badge">
+      ♛
+      <strong>B-TITAN</strong>
+      Explore<br>Connect<br>Learn
+    </div>
   </div>
+
+</div>
 </section>
 
+<!-- QUICK ACCESS -->
 <section class="dashboard" id="profile">
   <div class="dashboard-grid">
+
     <a class="dash-card" href="https://beacons.ai/gsdigitalacademy" target="_blank" rel="noopener">
-      <span class="dash-icon">👤</span><strong>My Profile</strong><small>Open Profile →</small>
+      <span class="dash-icon">👤</span>
+      <strong>My Profile</strong>
+      <small>Open Profile →</small>
     </a>
+
     <a class="dash-card" href="#promotion">
-      <span class="dash-icon">🚀</span><strong>Promotion Studio</strong><small>Explore Links →</small>
+      <span class="dash-icon">🚀</span>
+      <strong>Promotion Studio</strong>
+      <small>Explore Links →</small>
     </a>
+
     <a class="dash-card" href="#social">
-      <span class="dash-icon">🔗</span><strong>Social Hub</strong><small>All Links →</small>
+      <span class="dash-icon">🔗</span>
+      <strong>Social Hub</strong>
+      <small>All Links →</small>
     </a>
+
     <a class="dash-card" href="#media">
-      <span class="dash-icon">🖼️</span><strong>Photo &amp; Video</strong><small>Select Media →</small>
+      <span class="dash-icon">🖼️</span>
+      <strong>Photo &amp; Video</strong>
+      <small>Select Media →</small>
     </a>
+
     <button class="dash-card" id="copyMessage" type="button">
-      <span class="dash-icon">📄</span><strong>Copy Message</strong><small>Quick Copy →</small>
+      <span class="dash-icon">📄</span>
+      <strong>Copy Message</strong>
+      <small>Quick Copy →</small>
     </button>
+
     <button class="dash-card" id="shareApp" type="button">
-      <span class="dash-icon">📲</span><strong>Share Page</strong><small>Share Link →</small>
+      <span class="dash-icon">📲</span>
+      <strong>Share Page</strong>
+      <small>Share Link →</small>
     </button>
+
   </div>
 </section>
 
+<!-- IMPORTANT LINKS -->
 <section class="section" id="promotion">
   <div class="section-head">
     <small>QUICK ACCESS</small>
     <h2>Important Links</h2>
     <p>B-TITAN resources and important links</p>
   </div>
+
   <div class="link-grid">
-    <article class="link-card"><span class="link-icon">▶️</span><h3>Complete Plan Video</h3><p>Watch the plan presentation.</p><a class="link-btn" href="https://youtu.be/bNnFIMOlXLg?si=951W254B0Xl-K4i-" target="_blank" rel="noopener">WATCH VIDEO ↗</a></article>
 
-    <article class="link-card"><span class="link-icon">📄</span><h3>Plan Presentation PDF</h3><p>Open the plan presentation document.</p><a class="link-btn" href="https://drive.google.com/file/d/1_eSx4y0b_AukQ5u_ggYGqPXwXys948gn/view?usp=drivesdk" target="_blank" rel="noopener">OPEN PDF ↗</a></article>
+    <article class="link-card">
+      <span class="link-icon">▶️</span>
+      <h3>Complete Plan Video</h3>
+      <p>Watch the plan presentation.</p>
+      <a class="link-btn" href="https://youtu.be/bNnFIMOlXLg?si=951W254B0Xl-K4i-" target="_blank" rel="noopener">WATCH VIDEO ↗</a>
+    </article>
 
-    <article class="link-card"><span class="link-icon">🆔</span><h3>ID Activation Guide</h3><p>Open the ID activation guide.</p><a class="link-btn" href="https://tinyurl.com/4u6jnrrw" target="_blank" rel="noopener">OPEN GUIDE ↗</a></article>
+    <article class="link-card">
+      <span class="link-icon">📄</span>
+      <h3>Plan Presentation PDF</h3>
+      <p>Open the plan presentation document.</p>
+      <a class="link-btn" href="https://drive.google.com/file/d/1_eSx4y0b_AukQ5u_ggYGqPXwXys948gn/view?usp=drivesdk" target="_blank" rel="noopener">OPEN PDF ↗</a>
+    </article>
 
-    <article class="link-card"><span class="link-icon">⚙️</span><h3>2×2 Matrix Guide</h3><p>Watch the matrix guide.</p><a class="link-btn" href="https://youtu.be/HIxNEUneKYs" target="_blank" rel="noopener">WATCH GUIDE ↗</a></article>
+    <article class="link-card">
+      <span class="link-icon">🆔</span>
+      <h3>ID Activation Guide</h3>
+      <p>Open the ID activation guide.</p>
+      <a class="link-btn" href="https://tinyurl.com/4u6jnrrw" target="_blank" rel="noopener">OPEN GUIDE ↗</a>
+    </article>
 
-    <article class="link-card"><span class="link-icon">⛓️</span><h3>Blockchain ID Video</h3><p>Learn about blockchain ID.</p><a class="link-btn" href="https://youtube.com/shorts/-fIVG9pZtEo?si=nclwN9l8L6Fo1tLa" target="_blank" rel="noopener">WATCH VIDEO ↗</a></article>
+    <article class="link-card">
+      <span class="link-icon">⚙️</span>
+      <h3>2×2 Matrix Guide</h3>
+      <p>Watch the matrix guide.</p>
+      <a class="link-btn" href="https://youtu.be/HIxNEUneKYs" target="_blank" rel="noopener">WATCH GUIDE ↗</a>
+    </article>
 
-    <article class="link-card"><span class="link-icon">🌐</span><h3>Decentralized System</h3><p>Watch the educational overview.</p><a class="link-btn" href="https://youtu.be/MCNicgjFkxA" target="_blank" rel="noopener">WATCH VIDEO ↗</a></article>
+    <article class="link-card">
+      <span class="link-icon">⛓️</span>
+      <h3>Blockchain ID Video</h3>
+      <p>Learn about blockchain ID.</p>
+      <a class="link-btn" href="https://youtube.com/shorts/-fIVG9pZtEo?si=nclwN9l8L6Fo1tLa" target="_blank" rel="noopener">WATCH VIDEO ↗</a>
+    </article>
 
-    <article class="link-card"><span class="link-icon">₿</span><h3>B-TITAN Website</h3><p>Visit the official B-TITAN website.</p><a class="link-btn" href="https://btitan.io/" target="_blank" rel="noopener noreferrer">OPEN WEBSITE ↗</a></article>
+    <article class="link-card">
+      <span class="link-icon">🌐</span>
+      <h3>Decentralized System</h3>
+      <p>Watch the educational overview.</p>
+      <a class="link-btn" href="https://youtu.be/MCNicgjFkxA" target="_blank" rel="noopener">WATCH VIDEO ↗</a>
+    </article>
+
+    <article class="link-card">
+      <span class="link-icon">₿</span>
+      <h3>B-TITAN Website</h3>
+      <p>Visit the official B-TITAN website.</p>
+      <a class="link-btn" href="https://btitan.io/" target="_blank" rel="noopener noreferrer">OPEN WEBSITE ↗</a>
+    </article>
 
     <article class="link-card">
       <span class="link-icon">🚀</span>
@@ -400,15 +573,18 @@ body{padding-bottom:75px}
       <p>Open your personal B-TITAN registration link.</p>
       <a class="link-btn" href="https://btitan.io/register?id=10203" target="_blank" rel="noopener noreferrer">REGISTER NOW ↗</a>
     </article>
+
   </div>
 </section>
 
+<!-- ZOOM -->
 <section class="section" id="zoom">
   <div class="section-head">
     <small>ONLINE MEETINGS</small>
     <h2>Zoom Meetings</h2>
     <p>Join the online sessions</p>
   </div>
+
   <div class="zoom-grid">
     <article class="zoom-card">
       <h3>🌅 Morning Zoom</h3>
@@ -426,12 +602,14 @@ body{padding-bottom:75px}
   </div>
 </section>
 
+<!-- SOCIAL HUB -->
 <section class="section" id="social">
   <div class="section-head">
     <small>STAY CONNECTED</small>
     <h2>Social Hub</h2>
     <p>Connect with the community</p>
   </div>
+
   <div class="social-grid">
     <a class="social-card" href="https://www.facebook.com/profile.php?id=61590478625779" target="_blank" rel="noopener"><span class="social-icon">f</span>Facebook</a>
     <a class="social-card" href="https://youtube.com/@gautamdigitalacademy?si=yEkIv6-54rAN0h6e" target="_blank" rel="noopener"><span class="social-icon">▶</span>YouTube</a>
@@ -442,25 +620,30 @@ body{padding-bottom:75px}
   </div>
 </section>
 
+<!-- MEDIA -->
 <section class="section" id="media">
   <div class="section-head">
     <small>MEDIA</small>
     <h2>Photo &amp; Video</h2>
     <p>Select media from your device to share.</p>
   </div>
+
   <div style="text-align:center">
     <input type="file" id="mediaPicker" accept="image/*,video/*" multiple style="max-width:100%;background:#10264b;padding:14px;border-radius:12px;color:white">
     <p id="mediaStatus" style="font-size:12px;color:#c5d0e8;margin-top:10px"></p>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer class="footer">
   <strong>B-TITAN</strong><br>THE ULTIMATE BITCOIN RUSH<br><br>
   <a href="https://btitan.io/" target="_blank" rel="noopener noreferrer" style="color:#ffd52e;font-weight:900">₿ B-TITAN OFFICIAL WEBSITE ↗</a><br><br>
   Digital assets involve risk. No income or profit is guaranteed.<br>© 2026 B-TITAN
 </footer>
+
 </main>
 
+<!-- MOBILE NAV -->
 <nav class="bottom-nav">
   <a class="active" href="#top"><span>⌂</span>Home</a>
   <a href="#profile"><span>👤</span>Profile</a>
